@@ -263,6 +263,15 @@ describe("toggle case", () => {
     expect(v.state.doc.toString()).toBe("FOOBAR");
   });
 
+  it("ignores uppercase hex digits in escapes when choosing the case", async () => {
+    const js = await languages.find((l) => l.name === "JavaScript")!.load();
+    const v = make('["abc\\u00AF"] ["def\\xFF"]', js);
+    toggleCase(v);
+    expect(show(v)).toBe('["ABC\\u00AF"] ["DEF\\xFF"]');
+    toggleCase(v);
+    expect(show(v)).toBe('["abc\\u00AF"] ["def\\xFF"]');
+  });
+
   it("keeps the full selection when case conversion changes its length", () => {
     const v = make("one [straße] two");
     toggleCase(v);

@@ -1348,7 +1348,7 @@ export const toggleCase: Command = (view) => {
   const { state } = view;
   if (state.readOnly) return false;
   const targets = caseTargets(state, (pos) => state.wordAt(pos));
-  const lower = targets.ranges.some((t) => state.sliceDoc(t.from, t.to) !== state.sliceDoc(t.from, t.to).toLowerCase());
+  const lower = targets.ranges.some(({ from, to }) => state.sliceDoc(from, to) !== caseOf(state, from, to, true));
   return changeCase(view, targets, ({ from, to }) => ({ from, to, insert: caseOf(state, from, to, lower) }));
 };
 
