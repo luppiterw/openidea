@@ -272,6 +272,12 @@ describe("formatColor", () => {
     expect(formatColor([18, 52, 86, 1], match("0xfffbe7c", "int"))).toBe("0xf123456");
   });
 
+  it("keeps the picked RGB bytes when writing a hue between whole degrees", () => {
+    const red = fromHex("#ff0001")!;
+    expect(formatColor(red, match("hsl(0 100% 50%)", "hsl"))).toBe("hsl(359.8 100% 50%)");
+    expect(formatColor(red, match("hsla(0, 100%, 50%, 1)", "hsl"))).toBe("hsla(359.8, 100%, 50%, 1)");
+  });
+
   it("preserves the picker's alpha byte when writing CSS functions", () => {
     const rgb = match("rgba(0, 0, 0, 1)", "rgb");
     const hsl = match("hsl(0 0% 0%)", "hsl");
